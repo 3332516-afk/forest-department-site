@@ -1,5 +1,6 @@
 
 <?php
+
 session_start();
 
 require_once __DIR__ . '/includes/db.php';
@@ -19,6 +20,12 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
+// Значения полей формы
+$name = '';
+$email = '';
+$subject = '';
+$message = '';
+
 // Обработка отправки формы
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -32,15 +39,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     } else {
 
-        $name = $_POST['name'] ?? '';
-        $email = $_POST['email'] ?? '';
-        $subject = $_POST['subject'] ?? '';
-        $message = $_POST['message'] ?? '';
-
-        $name = is_string($name) ? trim($name) : '';
-        $email = is_string($email) ? trim($email) : '';
-        $subject = is_string($subject) ? trim($subject) : '';
-        $message = is_string($message) ? trim($message) : '';
+        $name = trim($_POST['name'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $subject = trim($_POST['subject'] ?? '');
+        $message = trim($_POST['message'] ?? '');
 
         if (
             $name === '' ||
@@ -56,6 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
 
             try {
+
                 $stmt = $pdo->prepare(
                     "INSERT INTO messages (name, email, subject, message)
                      VALUES (?, ?, ?, ?)"
@@ -70,11 +73,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $_SESSION['success'] = 'Ваше сообщение успешно отправлено!';
 
+                unset($_SESSION['csrf_token']);
+
                 header('Location: contacts.php');
                 exit;
 
             } catch (PDOException $e) {
+
                 error_log($e->getMessage());
+
                 $error = 'Не удалось отправить сообщение. Попробуйте позже.';
             }
         }
@@ -82,11 +89,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 include __DIR__ . '/includes/header.php';
+
 ?>
 
 <?php if ($success !== ''): ?>
+
     <div class="popup-overlay" id="successPopup">
+
         <div class="popup-window">
+
             <div class="popup-icon">✓</div>
 
             <h2>Сообщение отправлено!</h2>
@@ -97,13 +108,17 @@ include __DIR__ . '/includes/header.php';
 
             <button
                 type="button"
-                onclick="document.getElementById('successPopup').style.display='none'"
+                onclick="closePopup()"
             >
                 Закрыть
             </button>
+
         </div>
+
     </div>
+
 <?php endif; ?>
+
 
 <main class="container">
 
@@ -114,6 +129,7 @@ include __DIR__ . '/includes/header.php';
         с информацией о способах связи и направить
         сообщение через форму обратной связи.
     </p>
+
 
     <h2>Контактная информация</h2>
 
@@ -141,15 +157,23 @@ include __DIR__ . '/includes/header.php';
 
     </div>
 
+
     <h2>Форма обратной связи</h2>
 
     <?php if ($error !== ''): ?>
+
         <p class="notice" role="alert">
             <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
         </p>
+
     <?php endif; ?>
 
-    <form class="feedback-form" action="contacts.php" method="post">
+
+    <form
+        class="feedback-form"
+        action="contacts.php"
+        method="post"
+    >
 
         <input
             type="hidden"
@@ -158,39 +182,50 @@ include __DIR__ . '/includes/header.php';
         >
 
         <label for="name">Ваше имя:</label>
+
         <input
             type="text"
             id="name"
             name="name"
+            value="<?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>"
             maxlength="150"
             required
         >
 
+
         <label for="email">Электронная почта:</label>
+
         <input
             type="email"
             id="email"
             name="email"
+            value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
             maxlength="255"
             required
         >
 
+
         <label for="subject">Тема обращения:</label>
+
         <input
             type="text"
             id="subject"
             name="subject"
+            value="<?= htmlspecialchars($subject, ENT_QUOTES, 'UTF-8') ?>"
             maxlength="255"
             required
         >
 
+
         <label for="message">Текст сообщения:</label>
+
         <textarea
             id="message"
             name="message"
             rows="6"
             required
-        ></textarea>
+        ><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></textarea>
+
 
         <button type="submit">
             Отправить сообщение
@@ -198,12 +233,14 @@ include __DIR__ . '/includes/header.php';
 
     </form>
 
+
     <p class="notice">
         Учебный проект. Не является официальным сайтом
         органа государственной власти.
     </p>
 
 </main>
+
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
 

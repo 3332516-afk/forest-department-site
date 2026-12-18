@@ -1,10 +1,10 @@
 
 <?php
 
-// Используем базовый адрес, определённый в header.php
 $footerBaseUrl = isset($baseUrlHtml)
     ? $baseUrlHtml
     : '';
+
 ?>
 
 <footer class="footer">
@@ -18,9 +18,7 @@ $footerBaseUrl = isset($baseUrlHtml)
         органа государственной власти.
     </p>
 
-    <p>
-        © 2026
-    </p>
+    <p>© 2026</p>
 
     <p>
         <a href="<?= $footerBaseUrl ?>/sitemap.php">
@@ -30,7 +28,7 @@ $footerBaseUrl = isset($baseUrlHtml)
 
 </footer>
 
-<script src="<?= $footerBaseUrl ?>/assets/js/script.js"></script>
+<script src="<?= $footerBaseUrl ?>/assets/js/script.js?v=3"></script>
 
 </body>
 </html>
