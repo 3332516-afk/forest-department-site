@@ -23,6 +23,8 @@ include 'includes/header.php';
         <li><a href="contacts.php">Контакты и обращения</a></li>
         <li><a href="search.php">Поиск по сайту</a></li>
         <li><a href="sitemap.php">Карта сайта</a></li>
+
+        <li><a href="404.php">Ошибка 404 — Страница не найдена</a></li>
     </ul>
 
 </main>
