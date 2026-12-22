@@ -28,7 +28,7 @@ $footerBaseUrl = isset($baseUrlHtml)
 
 </footer>
 
-<script src="<?= $footerBaseUrl ?>/assets/js/script.js?v=3"></script>
+<script src="<?= $footerBaseUrl ?>/assets/js/script.js?v=4"></script>
 
 </body>
 </html>
